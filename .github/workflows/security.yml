@@ -1,0 +1,21 @@
+name: Təhlükəsizlik Yoxlaması
+
+on: [push]
+
+jobs:
+  check-secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kodu yüklə
+        uses: actions/checkout@v4
+
+      - name: Şifrələrin yoxlanılması
+        run: |
+          echo "Kodunuz yoxlanılır..."
+          if grep -rnw . -e '123456' --exclude='*.yml'; then
+            echo "XƏTA: Təhlükəsizlik xətası! Kodunuzda gizli məlumatlar var."
+            exit 1
+          else
+            echo "Uğurlu: Heç bir təhlükəsizlik xətası tapılmadı."
+            exit 0
+          fi
